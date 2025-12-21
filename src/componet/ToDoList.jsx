@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { BiCheckDouble, BiEdit, BiCheckCircle,BiReset,BiTrash,BiRefresh } from "react-icons/bi";
 import './ToDoList.css';
-import E from 'react-script';
 
 function ToDoList() {
   const[todos, setTodos]= useState([])
@@ -39,11 +38,12 @@ function ToDoList() {
     const updateTodo= todos.filter((_, i)=> i !== index)
     setTodos(updateTodo)
   }
+const togglecompleted = (index) => {
+  const updatesTodos = [...todos]
+  updatesTodos[index].completed = !updatesTodos[index].completed
+  setTodos(updatesTodos)
+}
 
-  const  togglecompleted= (index)=>{
-    const updatesTodos= [...todos]
-    updatesTodos[index].completed=!updatesTodos[index].completed
-  }
   return (
   <div className='todo-container'>
     <h1>To-DO List</h1>
@@ -62,14 +62,15 @@ function ToDoList() {
     </div>
 
     <ul className='todo-list'>
-      {todos.map((todos, index)=>(
-        <li key={index} className={todos.completed ? 'completed' : ''}>
-        {todos.task}
+      {todos.map((todo, index)=>(
+      <li className={todo.completed ? 'completed' : ''}>
+         {todo.task}
+
         <div className='btn-group'>
-          <button onClick={startEdit} className='bt-edit'><BiEdit/></button>
-          <button onClick={removeTodo} className='bt-remove'><BiTrash/></button>
+          <button onClick={()=>startEdit(index)} className='bt-edit'><BiEdit/></button>
+          <button onClick={()=>removeTodo(index)} className='bt-remove'><BiTrash/></button>
           <button onClick={()=>togglecompleted(index)} className='bt-done'>
-            {todos.completed ? <BiReset/> : <BiCheckCircle/>}
+            {todo.completed ? <BiReset/> : <BiCheckCircle/>}
           </button>
 
         </div>

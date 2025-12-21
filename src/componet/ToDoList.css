@@ -74,14 +74,14 @@ h1{
     font-size: 20px;
     font-weight: 400;
 }
-.btn-edit{
+.bt-edit{
     color: rgb(4, 238, 4);
 }
 
-.btn-remove{
+.bt-remove{
     color: rgba(248 , 4, 37);
 }
 
-.btn-done{
+.bt-done{
     color: orange;
 }
