@@ -85,3 +85,8 @@ h1{
 .btn-done{
     color: orange;
 }
+
+.btn-group:hover{
+opacity: 0.8;
+
+}
