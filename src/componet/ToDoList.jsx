@@ -67,9 +67,9 @@ const togglecompleted = (index) => {
          {todo.task}
 
         <div className='btn-group'>
-          <button onClick={()=>startEdit(index)} className='bt-edit'><BiEdit/></button>
-          <button onClick={()=>removeTodo(index)} className='bt-remove'><BiTrash/></button>
-          <button onClick={()=>togglecompleted(index)} className='bt-done'>
+          <button onClick={()=>startEdit(index)} className='btn-edit'><BiEdit/></button>
+          <button onClick={()=>removeTodo(index)} className='btn-remove'><BiTrash/></button>
+          <button onClick={()=>togglecompleted(index)} className='btn-done'>
             {todo.completed ? <BiReset/> : <BiCheckCircle/>}
           </button>
 
